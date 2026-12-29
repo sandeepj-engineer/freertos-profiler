@@ -13,18 +13,16 @@ static bool s_running = false;
 
 bool CM4_CycleCounterInit(void)
 {
-    if (!s_checked)
-    {
+    if (!s_checked) {
         uint32_t first;
         uint32_t second;
         uint32_t spin;
 
-        CM4_DEMCR          |= DRV_BIT(CM4_DEMCR_TRCENA);          /* power the trace unit */
-        CM4_DWT->CTRL      |= DRV_BIT(CM4_DWT_CTRL_CYCCNTENA);
+        CM4_DEMCR |= DRV_BIT(CM4_DEMCR_TRCENA); /* power the trace unit */
+        CM4_DWT->CTRL |= DRV_BIT(CM4_DWT_CTRL_CYCCNTENA);
 
-        first  = CM4_DWT->CYCCNT;
-        for (spin = 0U; spin < 16U; spin++)
-        {
+        first = CM4_DWT->CYCCNT;
+        for (spin = 0U; spin < 16U; spin++) {
             second = CM4_DWT->CYCCNT;
             (void)second;
         }
