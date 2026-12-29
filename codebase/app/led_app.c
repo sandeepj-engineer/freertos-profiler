@@ -53,8 +53,7 @@ static uint32_t LedApp_Counter(void)
 /* Software PWM whose on-time grows from zero towards a full period. */
 static uint32_t LedApp_Breathe(void)
 {
-    const uint32_t onMs
-        = (APP_CFG_BREATHE_PERIOD_MS * s_breatheStep) / APP_CFG_BREATHE_STEPS;
+    const uint32_t onMs = (APP_CFG_BREATHE_PERIOD_MS * s_breatheStep) / APP_CFG_BREATHE_STEPS;
     uint32_t holdMs;
 
     if (!s_breatheLit && (onMs > 0U)) {

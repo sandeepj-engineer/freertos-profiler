@@ -12,8 +12,7 @@ DRV_WEAK void Drv_AssertFailed(const char *file, uint32_t line)
     (void)file;
     (void)line;
 
-    for (;;)
-    {
+    for (;;) {
         /* stop here: attach the debugger and look at the call stack */
     }
 }

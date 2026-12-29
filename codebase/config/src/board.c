@@ -28,12 +28,11 @@ static Drv_Status_t Board_PinInit(GPIO_RegDef_t *port, uint8_t pin, uint8_t mode
 
 Drv_Status_t Board_Init(void)
 {
-    Drv_Status_t status
-        = Board_PinInit(BOARD_CFG_BUTTON_PORT, BOARD_CFG_BUTTON_PIN, GPIO_MODE_IN);
+    Drv_Status_t status = Board_PinInit(BOARD_CFG_BUTTON_PORT, BOARD_CFG_BUTTON_PIN, GPIO_MODE_IN);
 
     for (uint8_t led = 0U; (led < BOARD_CFG_LED_COUNT) && (status == DRV_OK); led++) {
         status = Board_PinInit(BOARD_CFG_LED_PORT, (uint8_t)(BOARD_CFG_LED_FIRST_PIN + led),
-            GPIO_MODE_OUT);
+                               GPIO_MODE_OUT);
     }
 
     if (status == DRV_OK) {
@@ -63,7 +62,7 @@ void Board_SetLeds(uint8_t pattern)
 {
     for (uint8_t led = 0U; led < BOARD_CFG_LED_COUNT; led++) {
         GPIO_WriteToOutputPin(BOARD_CFG_LED_PORT, (uint8_t)(BOARD_CFG_LED_FIRST_PIN + led),
-            (uint8_t)((pattern >> led) & 1U));
+                              (uint8_t)((pattern >> led) & 1U));
     }
 }
 
